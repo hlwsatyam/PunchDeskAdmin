@@ -1,0 +1,87 @@
+{
+  "expo": {
+    "name": "PunchDesk",
+    "slug": "punchdesk",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0a0a0a",
+    "primaryColor": "#FFD600",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0a"
+    },
+    "notification": {
+      "icon": "./assets/icon.png",
+      "color": "#FFD600",
+      "androidMode": "default",
+      "androidCollapsedTitle": "PunchDesk"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tech.punchdesk.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "PunchDesk needs your location to record attendance and visit logs",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "PunchDesk tracks your location during work hours when you punch in",
+        "NSLocationAlwaysUsageDescription": "PunchDesk tracks your location during work hours when you punch in",
+        "NSCameraUsageDescription": "PunchDesk needs the camera to capture selfies and visit proofs",
+        "NSPhotoLibraryUsageDescription": "PunchDesk needs access to your photos for visit attachments",
+        "UIBackgroundModes": ["location", "fetch", "remote-notification"]
+      },
+      "config": {
+        "googleMapsApiKey": "REPLACE_WITH_GOOGLE_MAPS_IOS_KEY"
+      }
+    },
+    "android": {
+      "package": "tech.punchdesk.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0a"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "WAKE_LOCK",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "REPLACE_WITH_GOOGLE_MAPS_ANDROID_KEY"
+        }
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": [
+      ["expo-location", {
+        "locationAlwaysAndWhenInUsePermission": "Allow PunchDesk to track your location during work hours.",
+        "locationAlwaysPermission": "Allow PunchDesk to track your location during work hours.",
+        "locationWhenInUsePermission": "Allow PunchDesk to capture your location for attendance.",
+        "isAndroidBackgroundLocationEnabled": true,
+        "isAndroidForegroundServiceEnabled": true
+      }],
+      ["expo-camera", { "cameraPermission": "Allow PunchDesk to use the camera to capture selfies" }],
+      ["expo-image-picker", { "photosPermission": "Allow PunchDesk to access photos for visit attachments" }],
+      ["expo-notifications", {
+        "icon": "./assets/icon.png",
+        "color": "#FFD600",
+        "defaultChannel": "default"
+      }]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://employee-punch-5.preview.emergentagent.com",
+      "eas": { "projectId": "REPLACE_WITH_EAS_PROJECT_ID" }
+    }
+  }
+}
